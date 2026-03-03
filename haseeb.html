@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    
+
+    <style>
+       
+        #main {
+            margin: auto;
+            width: fit-content;
+        }
+
+        #grid {
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 600px;
+            gap: 10px;
+
+        }
+
+        .game {
+            text-align: center;
+            width: 90px;
+            height: 50px;
+            align-items: center;
+            padding: 20px;
+            border: 3px solid red;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            background-color: bisque;
+            color: bisque;
+
+        }
+
+        .game.flipped {
+            transform: scale(1.05);
+            background-color: white;
+            color: black;
+            transition: all 0.3s ease-in-out
+        }
+
+        .game.reached {
+            background-color: red;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <center><h1>memory matching game  </h1></center>
+
+    <div id="main">
+        <div id="grid"></div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+
+            let letters = ['a', 'b', 'c', 'd', 'e', 'a', 'b', 'c', 'd', 'e', 'x', 'x'];
+            let flippedcards = 0
+            let data = []
+            let reached = []
+
+            for (let i = letters.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [letters[i], letters[j]] = [letters[j], letters[i]];
+            }
+
+            letters.forEach(t => {
+                let card = $(`<div class ="game">${t}</div>`)
+                card.data('value', t);
+                $("#grid").append(card);
+            });
+
+
+            function game() {
+
+                $('.game').on('click', e => {
+                    if ($(e.target).hasClass("flipped")) {
+                        $(e.target).removeClass("flipped")
+                        flippedcards -= 1;
+                        data = data.filter(fil => { fil != $(e.target).data })
+                        return;
+                    }
+
+                    if (flippedcards < 2 && !($(e.target).hasClass("reached"))) {
+                        $(e.target).addClass("flipped");
+                        flippedcards += 1;
+                        data.push($(e.target))
+                    }
+
+                    if (flippedcards === 2) {
+                        setTimeout(() => {
+                            flippedcards = 0;
+                            data.forEach(D => {
+                                D.removeClass("flipped")
+                            })
+                            data = [];
+                        }, 800);
+                    }
+
+                    if (data.length >= 2) {
+                        if (data[0].data('value') == data[1].data('value')) {
+                            data[0].addClass("reached");
+                            data[1].addClass("reached");
+                            data[0].removeClass("flipped")
+                            data[1].removeClass("flipped")
+                            matched +=2;
+                            console.log()
+
+                            data = [];
+                            flippedcards = 0;
+                        }
+                    }
+
+
+                })
+
+            }
+
+            game();
+
+        });
+    </script>
+
+</body>
+
+</html>
