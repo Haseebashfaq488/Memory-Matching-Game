@@ -66,6 +66,7 @@
             let flippedcards = 0
             let data = []
             let reached = []
+            let matched = 0
 
             for (let i = letters.length - 1; i > 0; i--) {
                 let j = Math.floor(Math.random() * (i + 1));
@@ -111,14 +112,16 @@
                             data[1].addClass("reached");
                             data[0].removeClass("flipped")
                             data[1].removeClass("flipped")
-                            matched +=2;
-                            console.log()
+                            matched += 2;
+
+                            if ($('.reached').length === letters.length) {
+                                alert("Game finished! You won 🎉");
+                            }
 
                             data = [];
                             flippedcards = 0;
                         }
                     }
-
 
                 })
 
